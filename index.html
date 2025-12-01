@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinoy Fun Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0038A8 0%, #CE1126 50%, #FCD116 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #0038A8;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header .tagline {
+            color: #CE1126;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .fact-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-left: 5px solid #FCD116;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-out;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .fact-category {
+            display: inline-block;
+            background: #0038A8;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fact-text {
+            color: #333;
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .fact-number {
+            text-align: right;
+            color: #CE1126;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #CE1126 0%, #a00d1c 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(206, 17, 38, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(206, 17, 38, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #FCD116 0%, #e6be0d 100%);
+            color: #0038A8;
+            box-shadow: 0 4px 15px rgba(252, 209, 22, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 6px 20px rgba(252, 209, 22, 0.4);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #0038A8;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header .tagline {
+                font-size: 1em;
+            }
+
+            .fact-card {
+                padding: 20px;
+                min-height: 180px;
+            }
+
+            .fact-text {
+                font-size: 1em;
+                line-height: 1.5;
+            }
+
+            .btn {
+                padding: 14px 28px;
+                font-size: 0.95em;
+                width: 100%;
+            }
+
+            .controls {
+                gap: 10px;
+            }
+
+            .stats {
+                margin-top: 20px;
+                padding-top: 20px;
+            }
+
+            .stat-number {
+                font-size: 1.5em;
+            }
+
+            .stat-label {
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🇵🇭 Pinoy Fun Facts</h1>
+            <p class="tagline">Discover Amazing Facts About the Philippines!</p>
+        </div>
+
+        <div class="fact-card" id="factCard">
+            <span class="fact-category" id="category">Loading...</span>
+            <p class="fact-text" id="factText">Click "New Fact" to discover something amazing about the Philippines!</p>
+            <p class="fact-number" id="factNumber"></p>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="loadNewFact()">✨ New Fact</button>
+            <button class="btn btn-secondary" onclick="shareFact()">📤 Share</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="factsViewed">0</div>
+                <div class="stat-label">Facts Viewed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalFacts">50</div>
+                <div class="stat-label">Total Facts</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive collection of Pinoy fun facts
+        const facts = [
+            { category: "History", text: "The Philippines was named after King Philip II of Spain by explorer Ruy López de Villalobos in 1542." },
+            { category: "Geography", text: "The Philippines is made up of 7,641 islands, making it one of the largest archipelagos in the world!" },
+            { category: "Language", text: "The Philippines has over 175 languages and dialects, with Filipino and English as official languages." },
+            { category: "Culture", text: "Filipinos are known for their hospitality. The word 'Filipino hospitality' is recognized worldwide!" },
+            { category: "Nature", text: "The Philippine Eagle is one of the largest and most powerful eagles in the world, found only in the Philippines." },
+            { category: "Food", text: "Lechon (roasted pig) is considered the national dish and is served at nearly every Filipino celebration!" },
+            { category: "Innovation", text: "The SMS (text messaging) capital of the world is the Philippines, with Filipinos sending billions of texts daily!" },
+            { category: "Entertainment", text: "Filipinos are incredibly talented singers. Karaoke was popularized in the Philippines and is a favorite pastime!" },
+            { category: "History", text: "The first circumnavigation of the world was completed when Magellan reached the Philippines in 1521." },
+            { category: "Geography", text: "Taal Volcano in Batangas is the world's smallest active volcano and sits within a lake on an island!" },
+            { category: "Nature", text: "The Chocolate Hills in Bohol consist of at least 1,260 hills that turn brown during dry season, resembling chocolate kisses." },
+            { category: "Culture", text: "The Filipino smile is famous worldwide. Filipinos are known to smile even in difficult situations!" },
+            { category: "Language", text: "Tagalog has borrowed words from Spanish, English, Chinese, Malay, and Sanskrit due to centuries of cultural exchange." },
+            { category: "Food", text: "Balut (fertilized duck egg) is a popular street food delicacy that's considered an exotic treat by foreigners!" },
+            { category: "Innovation", text: "The Yo-yo was invented by Pedro Flores, a Filipino immigrant who brought the toy to America in the 1920s." },
+            { category: "Geography", text: "The Puerto Princesa Subterranean River in Palawan is one of the New 7 Wonders of Nature!" },
+            { category: "Entertainment", text: "The Philippines produces some of the world's best boxers, including the legendary Manny Pacquiao!" },
+            { category: "History", text: "The Philippines was the first democratic republic in Asia, declaring independence in 1898." },
+            { category: "Nature", text: "The Tubbataha Reefs Natural Park is a UNESCO World Heritage Site and a diver's paradise!" },
+            { category: "Culture", text: "Bayanihan, the spirit of communal unity and cooperation, is a core Filipino value demonstrated when neighbors help move houses!" },
+            { category: "Food", text: "Jollibee, a Filipino fast-food chain, is beating McDonald's in the Philippines and expanding globally!" },
+            { category: "Language", text: "The Filipino language uses the 'po' and 'opo' to show respect to elders, similar to honorifics in other Asian languages." },
+            { category: "Innovation", text: "The fluorescent lamp was invented by Filipino scientist Agapito Flores (though this is debated by historians)." },
+            { category: "Geography", text: "Mount Apo in Davao is the highest peak in the Philippines at 2,954 meters above sea level!" },
+            { category: "Entertainment", text: "Filipino nurses are highly sought after worldwide for their excellent training and compassionate care!" },
+            { category: "Nature", text: "The Tarsier, one of the world's smallest primates, is found only in the Philippines and has huge eyes!" },
+            { category: "Culture", text: "Simbang Gabi (Dawn Mass) is a Filipino Christmas tradition where people attend mass at dawn for 9 consecutive days." },
+            { category: "History", text: "Jose Rizal, the national hero, could speak 22 languages and was a doctor, writer, and artist!" },
+            { category: "Food", text: "Halo-halo, meaning 'mix-mix', is a popular Filipino dessert with shaved ice, evaporated milk, and various sweet ingredients!" },
+            { category: "Geography", text: "The Philippines sits on the Pacific Ring of Fire, which is why it has many volcanoes and experiences earthquakes." },
+            { category: "Innovation", text: "The first video game designer was Ralph Baer, but Filipino-American Allan Alcorn created Pong for Atari!" },
+            { category: "Culture", text: "Filipino time' refers to the cultural tendency to arrive late to events, though punctuality is improving in modern times!" },
+            { category: "Nature", text: "The Philippine seas contain more marine biodiversity than anywhere else on Earth, part of the Coral Triangle!" },
+            { category: "Language", text: "The word 'boondocks' in English comes from the Tagalog word 'bundok' meaning mountain!" },
+            { category: "Entertainment", text: "Lea Salonga is the singing voice of Disney princesses Jasmine and Mulan, making her famous worldwide!" },
+            { category: "Food", text: "Adobo, a savory dish of meat marinated in vinegar and soy sauce, is considered by many as the unofficial national dish!" },
+            { category: "History", text: "The Battle of Manila in 1945 was one of the most devastating battles of WWII, destroying much of the city." },
+            { category: "Geography", text: "Boracay Island has been repeatedly voted as one of the best beaches in the world for its white sand!" },
+            { category: "Culture", text: "Filipinos celebrate the world's longest Christmas season, starting in September and ending in January!" },
+            { category: "Innovation", text: "The first international text message was sent from the Philippines, cementing its status as the texting capital!" },
+            { category: "Nature", text: "The Philippine Tarsier's eyes are fixed in their sockets, so they rotate their heads 180 degrees like owls!" },
+            { category: "Food", text: "Filipinos love putting banana ketchup on everything! It was invented during WWII when tomatoes were scarce." },
+            { category: "Language", text: "Many Filipino words are palindromes like 'salas' (living room) and 'katok' (knock) due to word structure!" },
+            { category: "Entertainment", text: "Filipinos dominate international singing competitions, with many winners from The Voice and other shows!" },
+            { category: "Geography", text: "The Philippines experiences an average of 20 typhoons per year due to its tropical location!" },
+            { category: "History", text: "Lapu-Lapu was the first Filipino hero who defeated Magellan in the Battle of Mactan in 1521!" },
+            { category: "Culture", text: "Mano po' is a gesture of respect where younger people take an elder's hand and press it to their forehead!" },
+            { category: "Nature", text: "The Hinatuan Enchanted River in Surigao del Sur has mystical blue waters whose depth and source remain unknown!" },
+            { category: "Innovation", text: "Filipino jeepneys, originally made from surplus WWII jeeps, are iconic symbols of Philippine culture and ingenuity!" },
+            { category: "Food", text: "Filipinos eat with their hands in a tradition called 'kamayan', which makes food taste better according to locals!" },
+            { category: "Sports", text: "Arnis (also called Eskrima or Kali) is the national martial art and sport of the Philippines!" },
+            { category: "Geography", text: "Manila Bay is famous for its stunning sunsets, often called the 'Manila Bay Sunset' - one of the most beautiful in the world!" },
+            { category: "History", text: "The Philippine flag is the only national flag in the world that is flipped upside down during times of war!" },
+            { category: "Food", text: "Sisig, a sizzling pork dish from Pampanga, was invented by Lucia Cunanan and is now popular worldwide!" },
+            { category: "Entertainment", text: "Bruno Mars, the Grammy-winning artist, is half Filipino through his mother who's from the Philippines!" },
+            { category: "Nature", text: "The Mayon Volcano in Albay is famous for having a perfect cone shape and is considered the world's most symmetrical volcano!" },
+            { category: "Culture", text: "The Filipino tradition of 'pasalubong' means bringing gifts or treats when returning home from a trip!" },
+            { category: "Language", text: "The Filipino gesture 'nguso point' (pointing with lips) is a unique way of indicating direction without using hands!" },
+            { category: "Innovation", text: "The moon buggy used by NASA astronauts was invented by Filipino engineer Eduardo San Juan!" },
+            { category: "History", text: "Apolinario Mabini, known as the 'Brains of the Revolution', led the Philippine Revolution while paralyzed from the waist down!" },
+            { category: "Food", text: "Pancit (noodles) is served at Filipino birthdays because long noodles symbolize long life!" },
+            { category: "Geography", text: "Palawan has been named the 'Best Island in the World' multiple times by travel magazines!" },
+            { category: "Entertainment", text: "Filipino actor Lou Diamond Phillips starred in the movie 'La Bamba' and is of Filipino-Cherokee descent!" },
+            { category: "Nature", text: "The Butanding (whale shark) can be seen in Donsol, Sorsogon, making it a popular eco-tourism destination!" },
+            { category: "Culture", text: "The Filipino custom of 'harana' is a romantic serenade where men sing beneath a woman's window to court her!" },
+            { category: "Sports", text: "Lydia de Vega was dubbed 'Asia's Fastest Woman' and brought pride to the Philippines in track and field!" },
+            { category: "Food", text: "Bibingka and puto bumbong are traditional Filipino rice cakes eaten specifically during Christmas season!" },
+            { category: "Language", text: "The Filipino word 'gigil' describes the overwhelming urge to squeeze something cute - it has no direct English translation!" },
+            { category: "History", text: "Gabriela Silang was the first female Filipino revolutionary leader who fought against Spanish colonial rule!" },
+            { category: "Innovation", text: "The incubator for premature babies was invented by Fe del Mundo, the first Filipino woman to attend Harvard Medical School!" },
+            { category: "Geography", text: "The Hundred Islands in Pangasinan actually consists of 124 islands at low tide and 123 at high tide!" },
+            { category: "Entertainment", text: "Vanessa Hudgens from High School Musical and Olivia Rodrigo are both of Filipino descent!" },
+            { category: "Nature", text: "The Tamaraw, found only in Mindoro, is a critically endangered dwarf buffalo unique to the Philippines!" },
+            { category: "Culture", text: "The Filipino superstition 'tabi-tabi po' is said before passing areas where spirits might dwell, asking for permission!" },
+            { category: "Food", text: "Sinigang, a sour soup made with tamarind, is the ultimate Filipino comfort food and perfect for rainy days!" },
+            { category: "Sports", text: "Paeng Nepomulco is a Filipino bowling legend with 6 World Bowling Championships - more than any other bowler!" },
+            { category: "Language", text: "The Filipino expression 'bahala na' reflects a fatalistic but optimistic attitude of leaving things to fate!" },
+            { category: "History", text: "The Banaue Rice Terraces, carved 2,000 years ago, are called the '8th Wonder of the World'!" },
+            { category: "Innovation", text: "Filipino inventor Gregorio Zara created the first videophone in 1955, decades before Skype!" },
+            { category: "Geography", text: "Siargao Island is known as the 'Surfing Capital of the Philippines' with world-class waves at Cloud 9!" },
+            { category: "Entertainment", text: "Rob Schneider, the comedian and actor, is one-quarter Filipino through his maternal grandmother!" },
+            { category: "Nature", text: "The Pawikan (sea turtle) nests on Philippine beaches, and locals participate in conservation efforts to protect them!" },
+            { category: "Culture", text: "The Filipino tradition of 'despedida' is a farewell party thrown for someone leaving for abroad or another city!" },
+            { category: "Food", text: "Lumpia (Filipino spring rolls) comes in many varieties: fresh (lumpiang sariwa), fried (lumpiang shanghai), and sweet (turon)!" },
+            { category: "Sports", text: "Efren 'Bata' Reyes is considered the greatest pool player of all time, earning him the nickname 'The Magician'!" },
+            { category: "Language", text: "The Tagalog word 'kilig' describes the butterflies-in-your-stomach feeling when something romantic happens!" },
+            { category: "History", text: "Melchora Aquino, known as 'Tandang Sora', was the 'Mother of the Philippine Revolution' at age 84!" },
+            { category: "Innovation", text: "Dr. Paulo Campos invented the first artificial heart valve using coconut shells in the 1960s!" },
+            { category: "Geography", text: "Camiguin Island is known as the 'Island Born of Fire' with more volcanoes per square kilometer than any island on Earth!" },
+            { category: "Entertainment", text: "Darren Criss from Glee and Nicole Scherzinger from the Pussycat Dolls are both Filipino-American!" },
+            { category: "Nature", text: "The Dugong, a gentle sea mammal related to manatees, can still be found in Philippine waters!" },
+            { category: "Culture", text: "The Filipino concept of 'utang na loob' means a debt of gratitude that creates lifelong bonds between people!" },
+            { category: "Food", text: "Kare-kare, a peanut-based stew with oxtail and vegetables, is traditionally served with bagoong (fermented shrimp paste)!" },
+            { category: "Sports", text: "Flash Elorde was a world champion boxer in the 1960s and is considered one of the greatest Filipino boxers before Pacquiao!" },
+            { category: "Language", text: "The Filipino word 'tampo' describes being upset with someone you love but still wanting their attention and apology!" },
+            { category: "History", text: "The Philippines was the first Southeast Asian nation to gain independence and inspired other colonized nations!" },
+            { category: "Innovation", text: "Dado Banatao, a Filipino engineer, developed the first single-chip graphical user interface accelerator!" },
+            { category: "Geography", text: "Vigan City in Ilocos Sur is a UNESCO World Heritage Site with the best-preserved Spanish colonial town in Asia!" },
+            { category: "Entertainment", text: "H.E.R., the Grammy-winning R&B artist, is of Filipino-African American descent!" },
+            { category: "Food", text: "Tapsilog (beef tapa, sinangag, and itlog) is the ultimate Filipino breakfast combining savory, garlicky rice and eggs!" },
+            { category: "History", text: "The Balangiga bells, taken by Americans in 1901, were finally returned to the Philippines in 2018 after 117 years!" },
+            { category: "Culture", text: "The Filipino tradition of 'pakikisama' means getting along with others even if it means sacrificing personal preference!" },
+            { category: "Nature", text: "The Rafflesia, the world's largest flower at 3 feet in diameter, can be found in Philippine rainforests!" },
+            { category: "Innovation", text: "Filipino scientist Angel Alcala pioneered coral reef conservation and artificial reef technology!" },
+            { category: "Language", text: "The Filipino expression 'may pakialam' shows caring about others, while 'walang pakialam' means indifference!" },
+            { category: "Sports", text: "Hidilyn Diaz won the Philippines' first-ever Olympic gold medal in weightlifting at the 2020 Tokyo Olympics!" },
+            { category: "Geography", text: "The Bangui Windmills in Ilocos Norte are the first wind farm in Southeast Asia and a stunning tourist attraction!" },
+            { category: "Entertainment", text: "Ernie Reyes Jr., the martial arts actor and stuntman, is of Filipino descent and starred in Teenage Mutant Ninja Turtles!" },
+            { category: "Food", text: "Arroz caldo is a Filipino rice porridge with chicken, ginger, and calamansi - perfect comfort food when sick!" },
+            { category: "History", text: "The Katipunan, founded by Andres Bonifacio in 1892, was the secret revolutionary society that fought for independence!" },
+            { category: "Culture", text: "The Filipino value of 'hiya' is a sense of shame or embarrassment that governs social behavior and respect!" },
+            { category: "Nature", text: "The Cloud Rat, found only in the Philippines, is a fluffy rodent that lives in mountain forests!" },
+            { category: "Innovation", text: "Alfredo Anos developed a method to extract castor oil for airplane lubricants during WWII!" },
+            { category: "Language", text: "The Tagalog word 'sutil' means subtle or sneaky, and 'diskarte' means resourcefulness or clever tactics!" },
+            { category: "Sports", text: "Carlo Paalam won silver in boxing at the Tokyo 2020 Olympics, inspiring many young Filipino athletes!" },
+            { category: "Geography", text: "Intramuros in Manila is the historic walled city built by Spanish colonizers in the 16th century!" },
+            { category: "Entertainment", text: "Regine Velasquez, known as 'Asia's Songbird', has one of the most powerful voices in Philippine entertainment!" },
+            { category: "Food", text: "Champorado is a chocolate rice porridge often paired with tuyo (dried fish) for a sweet-salty combination!" },
+            { category: "History", text: "Emilio Aguinaldo became the youngest president in Philippine history at age 29 during the revolution!" },
+            { category: "Culture", text: "The Filipino custom of 'pagmamano' involves blessing from elders by touching their hand to your forehead!" },
+            { category: "Nature", text: "The Philippine Serpent Eagle is a bird of prey found only in the Philippines with distinctive yellow eyes!" },
+            { category: "Innovation", text: "Dr. Arturo Alcaraz pioneered geothermal energy in the Philippines, making it the world's second-largest producer!" },
+            { category: "Language", text: "The Filipino word 'sana' means 'hopefully' and is often used to express wishes: 'Sana all' means 'I hope everyone'!" },
+            { category: "Sports", text: "Nesthy Petecio won silver in boxing at the Tokyo Olympics, making history as the first Filipina Olympic boxing medalist!" },
+            { category: "Geography", text: "Coron Island in Palawan has stunning lakes and World War II Japanese shipwrecks perfect for diving!" },
+            { category: "Entertainment", text: "Sarah Geronimo, the 'Popstar Royalty', has sold over 3 million albums in the Philippines!" },
+            { category: "Food", text: "Bicol Express is a spicy coconut milk dish with pork, shrimp paste, and lots of chili peppers from the Bicol region!" },
+            { category: "History", text: "The Death March of Bataan in 1942 was a brutal 65-mile forced march of Filipino and American prisoners by Japanese forces!" },
+            { category: "Culture", text: "The Filipino expression 'kanya-kanya' refers to individualism or everyone for themselves, contrasting with bayanihan!" },
+            { category: "Nature", text: "The Philippine Flying Lemur (actually a colugo, not a lemur) can glide up to 100 meters between trees!" },
+            { category: "Innovation", text: "Roberto del Rosario invented the Sing-Along System, the precursor to modern karaoke machines!" },
+            { category: "Language", text: "The Filipino phrase 'kain tayo' literally means 'let's eat' but is used as a warm invitation even to strangers!" },
+            { category: "Sports", text: "Yuka Saso won the 2021 U.S. Women's Open in golf, representing the Philippines on the world stage!" },
+            { category: "Geography", text: "The Manila Galleon Trade (1565-1815) connected Manila to Acapulco, Mexico for 250 years of commerce!" },
+            { category: "Entertainment", text: "Charice Pempengco (now Jake Zyrus) performed on Oprah and became an international singing sensation!" },
+            { category: "Food", text: "Dinuguan, also called 'chocolate meat', is a savory blood stew that's actually delicious despite the description!" },
+            { category: "History", text: "The Battle of Yultong in the Korean War saw Filipino soldiers heroically defend their position against overwhelming odds!" },
+            { category: "Culture", text: "The Filipino concept of 'pakikipagkapwa' means treating others as fellow human beings with dignity and equality!" },
+            { category: "Nature", text: "The Philippine Crocodile is critically endangered with only about 200 individuals left in the wild!" },
+            { category: "Innovation", text: "Filipino engineer Armand Mijares invented the Myx phone, one of the first touchscreen mobile phones!" },
+            { category: "Language", text: "The Filipino word 'keri' (from 'carry') means 'I can handle it' or 'it's manageable'!" },
+            { category: "Sports", text: "Francisco 'Pancho' Villa was the first Filipino and Asian world boxing champion, winning the flyweight title in 1923!" },
+            { category: "Geography", text: "Sagada in Mountain Province is famous for hanging coffins attached to cliffs, an ancient burial tradition!" },
+            { category: "Entertainment", text: "Gary Valenciano, known as 'Mr. Pure Energy', has been performing for over 40 years and is beloved by generations!" },
+            { category: "Food", text: "Tokwa't baboy (tofu and pork) is a popular Filipino bar food perfect with ice-cold beer!" },
+            { category: "History", text: "The Philippine-American War (1899-1902) was one of the first guerrilla wars in modern history!" },
+            { category: "Culture", text: "The Filipino practice of 'pagsasalo' means treating friends to a meal as a sign of affection and generosity!" },
+            { category: "Nature", text: "The Philippine Deer (Rusa marianna) is an endemic species found in the islands and is now endangered!" },
+            { category: "Innovation", text: "Filipino architect Leandro Locsin designed the iconic Cultural Center of the Philippines and many modernist buildings!" },
+            { category: "Language", text: "The Filipino expression 'petmalu' is 'malupet' (awesome) spelled backwards and means something is super cool!" },
+            { category: "Sports", text: "EJ Obiena is a world-class pole vaulter who broke the Asian record multiple times!" },
+            { category: "Geography", text: "Apo Reef in Mindoro Occidental is the world's second-largest contiguous coral reef system!" },
+            { category: "Entertainment", text: "Apl.de.ap from the Black Eyed Peas is proudly Filipino and founded the We Can Be Anything charity!" },
+            { category: "Food", text: "Ginataan is any dish cooked in coconut milk, from savory vegetables to sweet desserts with tapioca pearls!" },
+            { category: "History", text: "The Tejeros Convention in 1897 was where Emilio Aguinaldo was elected as president of the revolutionary government!" },
+            { category: "Culture", text: "The Filipino tradition of 'paninindigan' means standing by your principles and keeping your word no matter what!" },
+            { category: "Nature", text: "The Visayan Warty Pig is an endangered pig species endemic to the Philippines with distinctive facial warts!" },
+            { category: "Innovation", text: "Diosdado Banatao created the first transreceiver chip used in wireless communication!" },
+            { category: "Language", text: "The Filipino slang 'lodi' is 'idol' spelled backwards and is used to call someone impressive or admirable!" },
+            { category: "Sports", text: "Paulino Alcantara holds the record as FC Barcelona's all-time leading scorer for over 87 years!" },
+            { category: "Geography", text: "The San Juanico Bridge connecting Samar and Leyte is the longest bridge in the Philippines at 2.16 kilometers!" },
+            { category: "Entertainment", text: "Freddie Aguilar's 'Anak' is one of the most translated songs in the world with versions in 26 languages!" },
+            { category: "Food", text: "Kaldereta is a rich tomato-based stew with meat, liver spread, cheese, and vegetables - perfect for fiestas!" },
+            { category: "History", text: "The Cry of Pugad Lawin in 1896 marked the start of the Philippine Revolution against Spanish rule!" },
+            { category: "Culture", text: "The Filipino value of 'galang' means respect and is shown through language, gestures, and behavior!" },
+            { category: "Nature", text: "The Philippine Mouse-Deer (Pilandok) is one of the smallest hoofed mammals in the world!" },
+            { category: "Innovation", text: "Filipino scientist Ramon Barba developed a technique to induce year-round mango flowering, revolutionizing agriculture!" },
+            { category: "Language", text: "The Filipino word 'naman' is added to sentences for emphasis and can change the whole tone of a statement!" },
+            { category: "Sports", text: "Elma Muros held the Asian long jump record for 23 years and is a Filipino athletics legend!" },
+            { category: "Geography", text: "Kayangan Lake in Coron is consistently rated as one of the cleanest lakes in Asia!" },
+            { category: "Entertainment", text: "Pia Wurtzbach won Miss Universe 2015 after a famous mix-up, bringing the crown back to the Philippines!" },
+            { category: "Food", text: "Puto is a steamed rice cake that comes in many varieties and colors, perfect with dinuguan or as a snack!" },
+            { category: "History", text: "The Mactan Shrine in Cebu commemorates Lapu-Lapu's victory over Ferdinand Magellan in 1521!" },
+            { category: "Culture", text: "The Filipino tradition of 'lambing' means showing affection through sweet gestures, words, and acts of service!" },
+            { category: "Nature", text: "The Philippine Tube-nosed Fruit Bat has distinctive tubular nostrils and is found nowhere else on Earth!" },
+            { category: "Innovation", text: "Filipino fashion designer Monique Lhuillier dresses Hollywood celebrities and royalty worldwide!" },
+            { category: "Language", text: "The Filipino word 'kibot' means movement, while 'di-kilos' means motionless or frozen in place!" },
+            { category: "Sports", text: "June Mar Fajardo is a 9-time PBA MVP, dominating Philippine basketball like no other player in history!" },
+            { category: "Geography", text: "El Nido in Palawan has dramatic limestone cliffs, hidden lagoons, and pristine beaches perfect for island hopping!" },
+            { category: "Entertainment", text: "Catriona Gray won Miss Universe 2018 with her iconic slow-mo twirl and advocacy for education!" },
+            { category: "Food", text: "Kwek-kwek (orange-battered quail eggs) and tokneneng (chicken eggs) are popular Filipino street food snacks!" },
+            { category: "History", text: "The Manila Acapulco Galleon Trade made Manila one of the richest cities in Asia during the 16th-18th centuries!" },
+            { category: "Culture", text: "The Filipino concept of 'sama-sama' means togetherness and doing things as a group rather than alone!" },
+            { category: "Nature", text: "The Philippine Sailfin Lizard can run on water using its large feet and tail, earning it the nickname 'Jesus lizard'!" },
+            { category: "Innovation", text: "Filipino designer Kenneth Cobonpue creates world-famous furniture used in luxury hotels and celebrity homes!" },
+            { category: "Language", text: "The Filipino expression 'walang forever' means 'there's no forever', often used humorously about relationships!" },
+            { category: "Sports", text: "Gabriel 'Flash' Elorde's 7-year reign as junior lightweight champion is one of the longest in boxing history!" },
+            { category: "Geography", text: "Batanes, the northernmost province, has rolling hills, stone houses, and breathtaking coastal views!" },
+            { category: "Entertainment", text: "Moira Dela Torre's 'Malaya' and 'Paubaya' became massive hits, making her one of the biggest OPM artists!" },
+            { category: "Food", text: "Isaw (grilled chicken intestines) is a beloved street food that's crispy on the outside and tender inside!" },
+            { category: "History", text: "The Pact of Biak-na-Bato in 1897 was a truce between Spanish forces and Filipino revolutionaries!" },
+            { category: "Culture", text: "The Filipino phrase 'salamat po' shows gratitude with respect, essential in daily interactions!" },
+            { category: "Nature", text: "The Philippine Naked-Backed Fruit Bat has wings that meet at its back, giving it a unique appearance!" },
+            { category: "Innovation", text: "Filipino animator Bobby Pontillas co-directed the Oscar-winning short film 'One Small Step'!" },
+            { category: "Language", text: "The Bisaya word 'lami' means delicious, and 'nindot' means beautiful or nice!" },
+            { category: "Sports", text: "Lydia de Vega-Mercado won multiple golds at the Asian Games and SEA Games in the 1980s!" },
+            { category: "Geography", text: "Sohoton Cove in Siargao has stunning rock formations, jellyfish sanctuary, and crystal-clear waters!" },
+            { category: "Entertainment", text: "Ben&Ben's 'Pagtingin' and 'Leaves' showcase modern OPM's popularity across generations!" },
+            { category: "Food", text: "Palabok is a noodle dish with shrimp sauce, topped with eggs, chicharron, and tinapa flakes!" },
+            { category: "History", text: "The People Power Revolution in 1986 peacefully overthrew dictator Ferdinand Marcos through nonviolent protest!" },
+            { category: "Culture", text: "The Filipino value of 'damayan' means helping others during difficult times, especially during wakes and funerals!" },
+            { category: "Nature", text: "The Philippine Cockatoo is a critically endangered white parrot with distinctive red undertail feathers!" },
+            { category: "Innovation", text: "Filipino doctor Paolo Macchiarini pioneered synthetic trachea transplants (though controversial later)!" },
+            { category: "Language", text: "The Filipino slang 'charot' means 'just kidding' and is used to soften statements or jokes!" },
+            { category: "Sports", text: "Bea Alonzo's brother was a basketball player, showing how sports run in many Filipino families!" },
+            { category: "Geography", text: "Danjugan Island in Negros Occidental is a marine reserve protecting coral reefs and sea turtles!" },
+            { category: "Entertainment", text: "Vice Ganda is one of the highest-paid entertainers in the Philippines and a box office king!" },
+            { category: "Food", text: "Ensaymada is a sweet, buttery brioche pastry topped with cheese and sugar - a Filipino bakery favorite!" },
+            { category: "History", text: "The Tydings-McDuffie Act of 1934 promised Philippine independence after a 10-year transition period!" },
+            { category: "Culture", text: "The Filipino gesture of raising eyebrows is a non-verbal 'yes' or acknowledgment of someone's presence!" },
+            { category: "Nature", text: "The Tabon Scrubfowl is a megapode bird that buries its eggs in sand or volcanic soil to incubate them!" },
+            { category: "Innovation", text: "Filipino scientist Angel Alcala was honored as a National Scientist for marine biology contributions!" },
+            { category: "Language", text: "The Ilocano phrase 'agyamanak' means thank you, showing regional language diversity!" },
+            { category: "Sports", text: "Meggie Ochoa became the first Filipina to climb Mount Everest in 2007!" },
+            { category: "Geography", text: "Tinuy-an Falls in Surigao del Sur is called the 'Niagara Falls of the Philippines' with its wide curtain cascade!" },
+            { category: "Entertainment", text: "Jericho Rosales is an iconic Filipino actor known for his roles in Pangako Sa 'Yo and many films!" },
+            { category: "Food", text: "Bulalo is a beef shank soup with bone marrow that's incredibly rich and flavorful, perfect in Tagaytay!" },
+            { category: "History", text: "The Philippine Commonwealth (1935-1946) was established as a transition government before full independence!" },
+            { category: "Culture", text: "The Filipino practice of 'hatid-sundo' means fetching and dropping off loved ones for safety!" },
+            { category: "Nature", text: "The Philippine Warty Pig has three pairs of distinctive warts on its face and is endemic to the islands!" },
+            { category: "Innovation", text: "Filipino chefs like Margarita Forés and JP Anglo are putting Philippine cuisine on the world map!" },
+            { category: "Language", text: "The Filipino word 'gigil' was added to Oxford English Dictionary, recognizing its unique meaning!" },
+            { category: "Sports", text: "Eugene Torre became Asia's first chess grandmaster in 1974, paving the way for future Filipino chess masters!" },
+            { category: "Geography", text: "Malapascua Island is famous for thresher shark diving, with sharks visible at sunrise!" },
+            { category: "Entertainment", text: "John Lloyd Cruz is considered one of the finest Filipino actors with numerous awards and iconic roles!" },
+            { category: "Food", text: "Goto is a rice porridge with tripe (beef intestines) that's warming and flavorful for breakfast!" },
+            { category: "History", text: "The Thomasites were American teachers who arrived in 1901 aboard the USS Thomas to establish public education!" },
+            { category: "Culture", text: "The Filipino phrase 'ikaw na' means 'you're the best' or 'you win', used in admiration or defeat!" },
+            { category: "Nature", text: "The Philippine Hanging Parrot is a tiny green bird that sleeps upside down like a bat!" },
+            { category: "Innovation", text: "Filipino engineer Ernesto Cayetano helped design the World Trade Center in New York!" },
+            { category: "Language", text: "The Filipino expression 'sige na nga' means reluctant agreement, like 'okay fine'!" },
+            { category: "Sports", text: "Wesley So is a world-class chess grandmaster representing the United States but born in Bacoor, Cavite!" },
+            { category: "Geography", text: "Masungi Georeserve in Rizal features stunning karst formations and conservation gardens!" },
+            { category: "Entertainment", text: "Kim Chiu became a household name after winning Pinoy Big Brother and starring in numerous shows!" },
+            { category: "Food", text: "Piaya is a flat sweet pastry from Bacolod filled with muscovado sugar, perfect with coffee!" },
+            { category: "History", text: "The Hukbalahap movement was a peasant rebellion that fought both Japanese and later the Philippine government!" },
+            { category: "Culture", text: "The Filipino concept of 'papogi points' humorously refers to doing things to look good or gain favor!" },
+            { category: "Nature", text: "The Philippine Fairy Bluebird is a stunning bird with brilliant blue and black plumage!" },
+            { category: "Innovation", text: "Filipino startup Angkas pioneered motorcycle taxi services using a mobile app in Metro Manila!" },
+            { category: "Language", text: "The Filipino word 'nosebleed' is slang for something too difficult to understand, especially in English!" },
+            { category: "Sports", text: "Donnie Nietes is a four-division world boxing champion, one of the greatest Filipino boxers!" },
+            { category: "Geography", text: "Hinulugang Taktak in Antipolo was once a popular waterfall resort and is now a protected national park!" },
+            { category: "Entertainment", text: "Kathryn Bernardo is the box office queen with multiple films grossing over 800 million pesos!" },
+            { category: "Food", text: "Laing is a Bicolano dish made with taro leaves cooked in coconut milk with chili peppers!" },
+            { category: "History", text: "The Jones Law of 1916 promised eventual independence and created the Philippine Senate!" },
+            { category: "Culture", text: "The Filipino tradition of 'debut' celebrates a girl's 18th birthday with 18 roses, 18 candles, and 18 treasures!" },
+            { category: "Nature", text: "The Philippine Dwarf Kingfisher is one of the smallest kingfishers with brilliant colors and secretive habits!" },
+            { category: "Innovation", text: "Filipino startup Kalibrr revolutionized job recruitment in Southeast Asia with AI matching!" },
+            { category: "Language", text: "The Filipino phrase 'ha? ano?' literally means 'what? what?' but expresses confusion or disbelief!" },
+            { category: "Food", text: "Dinakdakan is an Ilocano dish made with grilled pig face and ears mixed with onions, chili, and calamansi!" },
+            { category: "History", text: "The Battle of Tirad Pass in 1899 saw 60 Filipino soldiers hold off 500 Americans, earning the title 'Filipino Thermopylae'!" },
+            { category: "Culture", text: "The Filipino tradition of 'pamasko' is when godchildren visit godparents during Christmas to receive gifts and blessings!" },
+            { category: "Nature", text: "The Philippine Eagle-Owl is one of the rarest owls in the world with fewer than 1,000 individuals remaining!" },
+            { category: "Innovation", text: "Filipino inventor Ruperta David created a hot water heater using bamboo, making sustainable energy accessible!" },
+            { category: "Language", text: "The Kapampangan word 'masarap' becomes 'malasa', showing how regional languages have unique variations!" },
+            { category: "Sports", text: "Japoy Lizardo is a pioneering Filipino surfer who helped develop the surfing scene in La Union and Siargao!" },
+            { category: "Geography", text: "The Kabayan Mummy Caves in Benguet contain naturally mummified ancestors of the Ibaloi people!" },
+            { category: "Entertainment", text: "Daniel Padilla became a teen heartthrob and successful recording artist with multiple platinum albums!" },
+            { category: "Food", text: "Taho is a Filipino breakfast treat made of soft tofu, arnibal (brown sugar syrup), and sago pearls sold by vendors!" },
+            { category: "History", text: "General Gregorio del Pilar, the 'Boy General', died at age 23 defending the rear guard at Tirad Pass!" },
+            { category: "Culture", text: "The Filipino practice of 'libre' means treating someone to food or drinks as a gesture of friendship!" },
+            { category: "Nature", text: "The Negros Bleeding-heart Pigeon has a distinctive red patch on its white chest that looks like a wound!" },
+            { category: "Innovation", text: "Filipino scientist Emil Q. Javier invented methods for food preservation using indigenous materials!" },
+            { category: "Language", text: "The Filipino slang 'patola' means someone who gets easily provoked or takes the bait!" },
+            { category: "Sports", text: "Beatriz Lucero-Lhuillier was a world-class taekwondo athlete who represented the Philippines internationally!" },
+            { category: "Geography", text: "Antique Province is home to 18 rivers, earning it the nickname 'Land of Many Rivers'!" },
+            { category: "Entertainment", text: "Nora Aunor, the 'Superstar', has been acting since 1967 and is considered Philippine cinema's greatest actress!" },
+            { category: "Food", text: "Binagoongan is pork cooked in shrimp paste (bagoong) with lots of garlic, onions, and tomatoes!" },
+            { category: "History", text: "The Malolos Congress in 1898 drafted the Malolos Constitution, Asia's first democratic constitution!" },
+            { category: "Culture", text: "The Filipino phrase 'pwede na yan' means 'that's good enough', reflecting a practical, easygoing attitude!" },
+            { category: "Nature", text: "The Visayan Spotted Deer is endemic to the Philippines and is critically endangered with only hundreds left!" },
+            { category: "Innovation", text: "Filipino entrepreneur Jaime Zobel de Ayala transformed Ayala Corporation into a major conglomerate!" },
+            { category: "Language", text: "The Filipino expression 'sus' (from 'Jesus') is used to express exasperation or disbelief!" },
+            { category: "Sports", text: "Mansueto 'Onyok' Velasco won Olympic silver in boxing at the 1996 Atlanta Olympics!" },
+            { category: "Geography", text: "Siquijor Island is known as the 'Island of Fire' and is famous for folk healers and mystical traditions!" },
+            { category: "Entertainment", text: "Sharon Cuneta, the 'Megastar', has been performing since age 12 and dominated OPM in the 1980s-90s!" },
+            { category: "Food", text: "Morcon is a Filipino beef roulade stuffed with eggs, sausage, pickles, and cheese - a holiday favorite!" },
+            { category: "History", text: "The Cry of Balintawak (also called Cry of Pugad Lawin) marks when Filipinos tore their cedulas to start the revolution!" },
+            { category: "Culture", text: "The Filipino value of 'gaan ng loob' means having a light heart and being easy to get along with!" },
+            { category: "Nature", text: "The Philippine Scops Owl is a small endemic owl with distinctive ear tufts and haunting calls!" },
+            { category: "Innovation", text: "Filipino architect Ildefonso Santos Jr. pioneered landscape architecture in the Philippines!" },
+            { category: "Language", text: "The Cebuano phrase 'wa'y problema' means 'no problem' and reflects the laid-back island attitude!" },
+            { category: "Sports", text: "Roel Velasco won Olympic bronze in boxing at the 1992 Barcelona Olympics!" },
+            { category: "Geography", text: "Camotes Islands in Cebu has stunning caves like Timubo Cave with an underground pool!" },
+            { category: "Entertainment", text: "Vilma Santos is both a legendary actress and a successful politician, known as the 'Star for All Seasons'!" },
+            { category: "Food", text: "Pinakbet is a vegetable dish from Ilocos with bitter gourd, eggplant, okra, and bagoong (shrimp paste)!" },
+            { category: "History", text: "The Philippine flag's colors are inverted during wartime - red on top instead of blue!" },
+            { category: "Culture", text: "The Filipino concept of 'KKB' (kanya-kanyang bayad) means splitting the bill when dining out!" },
+            { category: "Nature", text: "The Luzon Bleeding-heart Dove has a blood-red patch on its chest that looks remarkably realistic!" },
+            { category: "Innovation", text: "Filipino designer Rajo Laurel dresses international celebrities and showcases Filipino fashion globally!" },
+            { category: "Language", text: "The Filipino word 'nyek' is used to dismiss something or show playful contempt!" },
+            { category: "Sports", text: "Lydia de Vega's 100m Asian record of 11.28 seconds stood for over two decades!" },
+            { category: "Geography", text: "Calle Crisologo in Vigan is a preserved Spanish colonial street with cobblestones and historic houses!" },
+            { category: "Entertainment", text: "Piolo Pascual is one of the most bankable and enduring leading men in Philippine cinema!" },
+            { category: "Food", text: "Batangas lomi is a thick noodle soup with kikiam, liver, and egg - different from Tagalog lomi!" },
+            { category: "History", text: "The Propaganda Movement in Spain (1880s-1890s) advocated for reforms through writings and activism!" },
+            { category: "Culture", text: "The Filipino practice of 'pasalubong' is so important that many airports have dedicated pasalubong shops!" },
+            { category: "Nature", text: "The Flame-breasted Fruit Dove is a beautiful endemic pigeon with orange and pink plumage!" },
+            { category: "Innovation", text: "Filipino scientist Dr. Lourdes Cruz discovered marine snail toxins used in neurological research!" },
+            { category: "Language", text: "The Filipino expression 'chika' means gossip or small talk, from Spanish 'chica' (girl talk)!" },
+            { category: "Sports", text: "Anthony Villanueva won Olympic silver in boxing at the 1964 Tokyo Olympics!" },
+            { category: "Geography", text: "Callao Cave in Cagayan has seven chambers and a chapel in one of its caverns!" },
+            { category: "Entertainment", text: "Dolphy, the 'King of Comedy', entertained Filipinos for over 60 years with iconic characters!" },
+            { category: "Food", text: "Ginisang monggo (sautéed mung beans) is a Friday tradition in many Filipino households!" },
+            { category: "History", text: "The Battle of Manila Bay in 1898 saw Admiral Dewey defeat the Spanish fleet in just hours!" },
+            { category: "Culture", text: "The Filipino phrase 'sakto lang' means 'just right' or 'perfect amount', expressing contentment!" },
+            { category: "Nature", text: "The Mindoro Hornbill is critically endangered with only about 200 individuals remaining in the wild!" },
+            { category: "Innovation", text: "Filipino designer Michael Cinco creates elaborate gowns worn by celebrities on red carpets worldwide!" },
+            { category: "Language", text: "The Filipino slang 'petiks' means something is easy or effortless to accomplish!" },
+            { category: "Sports", text: "Leopoldo Serantes won Olympic bronze in boxing at the 1988 Seoul Olympics!" },
+            { category: "Geography", text: "Palaui Island in Cagayan was rated by CNN as one of the world's best beaches!" },
+            { category: "Entertainment", text: "Coco Martin's 'Ang Probinsyano' became the longest-running action series in Philippine TV history!" },
+            { category: "Food", text: "Kinilaw is Filipino ceviche - raw fish cured in vinegar with coconut milk, ginger, and chili!" },
+            { category: "History", text: "Andres Bonifacio founded the Katipunan on July 7, 1892, in a house on Azcarraga Street!" },
+            { category: "Culture", text: "The Filipino tradition of 'ninong/ninang' creates godparent relationships that last a lifetime!" },
+            { category: "Nature", text: "The Rufous Hornbill is a large endemic bird with a distinctive red bill and casque!" },
+            { category: "Innovation", text: "Filipino entrepreneur Tony Tan Caktiong built Jollibee from a single ice cream parlor to a global chain!" },
+            { category: "Language", text: "The Filipino word 'taray' describes someone sassy, fierce, or having attitude!" },
+            { category: "Sports", text: "Nonito Donaire Jr., the 'Filipino Flash', is a four-division world boxing champion!" },
+            { category: "Geography", text: "The Biri Rock Formations in Northern Samar have dramatic coastal cliffs sculpted by waves!" },
+            { category: "Entertainment", text: "Bamboo Mañalacas fronted the iconic band Bamboo and has a powerful rock voice!" },
+            { category: "Food", text: "Chicharong bulaklak (deep-fried ruffled fat) is a crunchy beer-match favorite in Filipino bars!" },
+            { category: "History", text: "President Manuel L. Quezon established Tagalog as the basis for the national language in 1937!" }
+        ];
+
+        let currentFactIndex = -1;
+        let factsViewed = 0;
+        let viewedFacts = new Set();
+
+        // Create animated stars background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Load a new random fact
+        function loadNewFact() {
+            let newIndex;
+            // Try to show an unseen fact first
+            if (viewedFacts.size < facts.length) {
+                do {
+                    newIndex = Math.floor(Math.random() * facts.length);
+                } while (viewedFacts.has(newIndex));
+            } else {
+                // All facts seen, pick any random one
+                newIndex = Math.floor(Math.random() * facts.length);
+            }
+            
+            currentFactIndex = newIndex;
+            viewedFacts.add(newIndex);
+            
+            const fact = facts[currentFactIndex];
+            
+            // Animate card out
+            const card = document.getElementById('factCard');
+            card.style.animation = 'none';
+            setTimeout(() => {
+                card.style.animation = 'fadeIn 0.5s ease-out';
+            }, 10);
+            
+            // Update content
+            document.getElementById('category').textContent = fact.category;
+            document.getElementById('factText').textContent = fact.text;
+            document.getElementById('factNumber').textContent = `Fact ${currentFactIndex + 1} of ${facts.length}`;
+            
+            // Update stats
+            factsViewed++;
+            document.getElementById('factsViewed').textContent = factsViewed;
+        }
+
+        // Share fact functionality
+        function shareFact() {
+            if (currentFactIndex === -1) {
+                alert('Please load a fact first!');
+                return;
+            }
+            
+            const fact = facts[currentFactIndex];
+            const text = `🇵🇭 Pinoy Fun Fact:\n\n${fact.text}\n\n#PinoyPride #Philippines`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Pinoy Fun Fact',
+                    text: text
+                }).catch(() => {
+                    copyToClipboard(text);
+                });
+            } else {
+                copyToClipboard(text);
+            }
+        }
+
+        // Copy to clipboard
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                alert('Fact copied to clipboard! 📋');
+            } catch (err) {
+                alert('Could not copy fact. Please try again.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Initialize
+        document.getElementById('totalFacts').textContent = facts.length;
+        createStars();
+        
+        // Load first fact after a brief delay
+        setTimeout(loadNewFact, 500);
+    </script>
+</body>
+</html>
